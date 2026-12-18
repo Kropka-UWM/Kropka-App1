@@ -14,7 +14,7 @@
 * Przemysław Samsel
 
 # Czego wymaga backend?
-Backend używa Django 6.1.2. Zalecany Python to 3.15 (zapisany w `.python-version`).
+Backend używa Django 6.1.4. Zalecany Python to 3.15 (zapisany w `.python-version`).
 GitHub Actions sprawdza Python 3.12, 3.13, 3.14 i 3.15.
 
 Chat obsługuje Channels 4 z serwerem ASGI Daphne. Do komunikacji między procesami potrzebny
@@ -34,8 +34,12 @@ Node.js 24.15 lub nowszy z linii 24 LTS albo Node.js 26. Frontend używa Vue 3.5
 Vite 8, Vitest 5 i ESLint 10. Obie linie Node.js są sprawdzane w CI.
 
 TypeScript pozostaje w najnowszej zgodnej linii 6.0 (6.0.3), ponieważ `typescript-eslint`
-nie obsługuje jeszcze TypeScript 7. `vuedraggable` używa linii 4 dla Vue 3;
-pakiet oznaczony w npm jako `latest` z linii 2 jest przeznaczony dla Vue 2.
+nie obsługuje jeszcze TypeScript 7. Vite 8 wymaga Sass z linii 1.x.
+Projekt używa `vuedraggable` 4 dla Vue 3. Wersja 2 oznaczona w npm jako `latest` obsługuje Vue 2.
+
+Po aktualizacji Bootstrap, Bootstrap Icons lub jQuery uruchom w katalogu `frontend`
+polecenia `npm ci` i `npm run vendor:sync`. Zapisz w tym samym commicie odświeżone
+pliki w `backend/static` i `frontend/src/assets/icons`.
 
 # Jak stworzyć konto superuser, czyli administratora w django?
 Konto superusera tworzymy za pomocą komendy `python manage.py createsuperuser`, 
